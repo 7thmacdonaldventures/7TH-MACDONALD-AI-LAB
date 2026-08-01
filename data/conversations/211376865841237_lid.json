@@ -1,0 +1,22 @@
+[
+  {
+    "role": "user",
+    "content": "Bossman",
+    "time": "2026-08-01T18:14:39.045Z"
+  },
+  {
+    "role": "assistant",
+    "content": "Hello! Welcome to 7th MacDonald Ventures AI Lab. I'm MAC, your official AI Business Assistant. How can I assist you today? Are you looking to explore our services or discuss potential solutions for your business?\n\nPlease feel free to ask me any questions, and I'll do my best to provide you with helpful information and guidance.\n\nWhat's on your mind?",
+    "time": "2026-08-01T18:14:58.006Z"
+  },
+  {
+    "role": "user",
+    "content": "How e be",
+    "time": "2026-08-01T18:21:30.073Z"
+  },
+  {
+    "role": "assistant",
+    "content": "Bossman, it seems like we're breaking the ice! How can I help make your day a little better? Are you looking for ways to boost your business or maybe explore some new technology to stay ahead?\n\nOn a lighter note, how's business been treating you lately? Any exciting projects or challenges you'd like to tackle?",
+    "time": "2026-08-01T18:22:16.159Z"
+  }
+]
