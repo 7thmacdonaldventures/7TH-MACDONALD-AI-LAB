@@ -5,5 +5,75 @@
     "status": "Potential Client",
     "date": "2026-08-01T18:37:15.682Z",
     "createdAt": "2026-08-01T18:37:15.685Z"
+  },
+  {
+    "customerID": "100159090356393@lid",
+    "message": "Hello what services do you offer.",
+    "status": "Potential Client",
+    "date": "2026-08-01T22:58:17.150Z",
+    "createdAt": "2026-08-01T22:58:17.153Z"
+  },
+  {
+    "customerID": "100159090356393@lid",
+    "message": "How can ai help my business",
+    "status": "Potential Client",
+    "date": "2026-08-01T22:58:33.468Z",
+    "createdAt": "2026-08-01T22:58:33.469Z"
+  },
+  {
+    "customerID": "100159090356393@lid",
+    "message": "I need a website for my company",
+    "status": "Potential Client",
+    "date": "2026-08-01T22:58:49.075Z",
+    "createdAt": "2026-08-01T22:58:49.076Z"
+  },
+  {
+    "customerID": "100159090356393@lid",
+    "message": "I want a WhatsApp chatbot",
+    "status": "Potential Client",
+    "date": "2026-08-01T22:59:03.816Z",
+    "createdAt": "2026-08-01T22:59:03.817Z"
+  },
+  {
+    "customerID": "100159090356393@lid",
+    "message": "I want ai in my business",
+    "status": "Potential Client",
+    "date": "2026-08-01T23:08:16.829Z",
+    "createdAt": "2026-08-01T23:08:16.830Z"
+  },
+  {
+    "customerID": "100159090356393@lid",
+    "message": "I run a good mart how can ai help",
+    "status": "Potential Client",
+    "date": "2026-08-01T23:08:32.622Z",
+    "createdAt": "2026-08-01T23:08:32.623Z"
+  },
+  {
+    "customerID": "100159090356393@lid",
+    "message": "Hello what services do you offer.",
+    "status": "Potential Client",
+    "date": "2026-08-01T23:08:57.744Z",
+    "createdAt": "2026-08-01T23:08:57.748Z"
+  },
+  {
+    "customerID": "100159090356393@lid",
+    "message": "How can ai help my business",
+    "status": "Potential Client",
+    "date": "2026-08-01T23:09:05.930Z",
+    "createdAt": "2026-08-01T23:09:05.931Z"
+  },
+  {
+    "customerID": "100159090356393@lid",
+    "message": "I need a website for my company",
+    "status": "Potential Client",
+    "date": "2026-08-01T23:09:14.701Z",
+    "createdAt": "2026-08-01T23:09:14.701Z"
+  },
+  {
+    "customerID": "100159090356393@lid",
+    "message": "I want a WhatsApp chatbot",
+    "status": "Potential Client",
+    "date": "2026-08-01T23:09:36.032Z",
+    "createdAt": "2026-08-01T23:09:36.033Z"
   }
 ]

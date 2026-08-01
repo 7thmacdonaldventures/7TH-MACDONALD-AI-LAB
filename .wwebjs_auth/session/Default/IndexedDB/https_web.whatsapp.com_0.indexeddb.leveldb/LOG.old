@@ -1,6 +1,51 @@
-2026/08/01-19:31:55.972 1870 Reusing MANIFEST C:\Users\830-G6 ELITEBOOK\7TH-MACDONALD-AI-LAB\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
-2026/08/01-19:31:55.974 1870 Recovering log #766
-2026/08/01-19:31:56.044 1870 Reusing old log C:\Users\830-G6 ELITEBOOK\7TH-MACDONALD-AI-LAB\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/000766.log 
-2026/08/01-19:34:14.098 1870 Level-0 table #789: started
-2026/08/01-19:34:14.125 1870 Level-0 table #789: 1445957 bytes OK
-2026/08/01-19:34:14.128 1870 Delete type=0 #766
+2026/08/01-19:36:36.256 5710 Reusing MANIFEST C:\Users\830-G6 ELITEBOOK\7TH-MACDONALD-AI-LAB\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/08/01-19:36:36.258 5710 Recovering log #788
+2026/08/01-19:36:36.260 5710 Reusing old log C:\Users\830-G6 ELITEBOOK\7TH-MACDONALD-AI-LAB\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/000788.log 
+2026/08/01-19:36:37.369 5710 Compacting 1@0 + 0@1 files
+2026/08/01-19:36:37.400 5710 Generated table #791@0: 18187 keys, 508668 bytes
+2026/08/01-19:36:37.405 5710 Generated table #792@0: 1610 keys, 93879 bytes
+2026/08/01-19:36:37.405 5710 Compacted 1@0 + 0@1 files => 602547 bytes
+2026/08/01-19:36:37.406 5710 compacted to: files[ 0 2 19 0 0 0 0 ]
+2026/08/01-19:36:37.406 5710 Delete type=2 #789
+2026/08/01-19:36:38.117 5710 Compacting 1@1 + 10@2 files
+2026/08/01-19:36:38.237 5710 Generated table #793@1: 65175 keys, 2236709 bytes
+2026/08/01-19:36:38.348 5710 Generated table #794@1: 11071 keys, 2163228 bytes
+2026/08/01-19:36:38.418 5710 Generated table #795@1: 1367 keys, 2143162 bytes
+2026/08/01-19:36:38.470 5710 Generated table #796@1: 1097 keys, 2136289 bytes
+2026/08/01-19:36:38.534 5710 Generated table #797@1: 1698 keys, 2141804 bytes
+2026/08/01-19:36:38.596 5710 Generated table #798@1: 1858 keys, 2144389 bytes
+2026/08/01-19:36:38.651 5710 Generated table #799@1: 2505 keys, 2145864 bytes
+2026/08/01-19:36:38.823 5710 Generated table #800@1: 24878 keys, 2220823 bytes
+2026/08/01-19:36:38.989 5710 Generated table #801@1: 27772 keys, 2262592 bytes
+2026/08/01-19:36:39.111 5710 Generated table #802@1: 17803 keys, 2215626 bytes
+2026/08/01-19:36:39.128 5710 Generated table #803@1: 1728 keys, 285709 bytes
+2026/08/01-19:36:39.128 5710 Compacted 1@1 + 10@2 files => 22096195 bytes
+2026/08/01-19:36:39.131 5710 compacted to: files[ 0 1 20 0 0 0 0 ]
+2026/08/01-19:36:39.132 5710 Delete type=2 #770
+2026/08/01-19:36:39.132 5710 Delete type=2 #771
+2026/08/01-19:36:39.133 5710 Delete type=2 #772
+2026/08/01-19:36:39.133 5710 Delete type=2 #773
+2026/08/01-19:36:39.133 5710 Delete type=2 #774
+2026/08/01-19:36:39.133 5710 Delete type=2 #775
+2026/08/01-19:36:39.133 5710 Delete type=2 #776
+2026/08/01-19:36:39.133 5710 Delete type=2 #777
+2026/08/01-19:36:39.133 5710 Delete type=2 #778
+2026/08/01-19:36:39.133 5710 Delete type=2 #779
+2026/08/01-19:36:39.134 5710 Delete type=2 #791
+2026/08/01-19:36:39.774 5710 Compacting 1@1 + 6@2 files
+2026/08/01-19:36:39.974 5710 Generated table #804@1: 100275 keys, 2249230 bytes
+2026/08/01-19:36:40.187 5710 Generated table #805@1: 108315 keys, 2259522 bytes
+2026/08/01-19:36:40.395 5710 Generated table #806@1: 107995 keys, 2261148 bytes
+2026/08/01-19:36:40.582 5710 Generated table #807@1: 108632 keys, 2261673 bytes
+2026/08/01-19:36:40.751 5710 Generated table #808@1: 108671 keys, 2259683 bytes
+2026/08/01-19:36:40.906 5710 Generated table #809@1: 101905 keys, 2263920 bytes
+2026/08/01-19:36:40.911 5710 Generated table #810@1: 9 keys, 793 bytes
+2026/08/01-19:36:40.912 5710 Compacted 1@1 + 6@2 files => 13555969 bytes
+2026/08/01-19:36:40.913 5710 compacted to: files[ 0 0 21 0 0 0 0 ]
+2026/08/01-19:36:40.914 5710 Delete type=2 #781
+2026/08/01-19:36:40.914 5710 Delete type=2 #782
+2026/08/01-19:36:40.914 5710 Delete type=2 #783
+2026/08/01-19:36:40.915 5710 Delete type=2 #784
+2026/08/01-19:36:40.915 5710 Delete type=2 #785
+2026/08/01-19:36:40.915 5710 Delete type=2 #786
+2026/08/01-19:36:40.915 5710 Delete type=2 #792
