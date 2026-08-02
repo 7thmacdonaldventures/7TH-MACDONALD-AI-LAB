@@ -1,180 +1,112 @@
 const { Client, LocalAuth } = require("whatsapp-web.js");
 const qrcode = require("qrcode-terminal");
-
+const { saveCustomer, getCustomer } = require("./customerMemory");
 const { askAI } = require("./ai");
-const { saveCustomer, getCustomer } = require("./memory");
-const { saveLead } = require("./leads");
-const { saveMessage, getConversation } = require("./conversation");
+
+// Create WhatsApp client
 
 const client = new Client({
+    authStrategy: new LocalAuth(),
     puppeteer: {
         headless: true,
         args: [
             "--no-sandbox",
-            "--disable-setuid-sandbox",
-            "--disable-dev-shm-usage"
+            "--disable-setuid-sandbox"
         ]
     }
-}); 
-
+});
 
 // QR Code
+
 client.on("qr", (qr) => {
-    console.log("📱 Scan the QR code with WhatsApp");
+    console.log("Scan QR Code:");
     qrcode.generate(qr, { small: true });
 });
 
-
 // Ready
+
 client.on("ready", () => {
-    console.log("✅ MAC AI WhatsApp Assistant is ready!");
+    console.log("WhatsApp AI Assistant is ready!");
 });
 
+// Incoming message
 
-// Incoming Message
 client.on("message", async (message) => {
-
-    if (message.from === "status@broadcast") {
-        return;
-    }
-
-    if (message.from.endsWith("@g.us")) {
-        return;
-    }
-
 
     try {
 
-        const customerID = message.from;
-        const userMessage = message.body.trim();
-
-
-        console.log("📩 Incoming message:", userMessage);
-
-
-        // Save customer message
-        saveMessage(
-            customerID,
-            "user",
-            userMessage
-        );
-
-
-        // Customer Memory
-        let customer = getCustomer(customerID);
-
-
-        if (!customer) {
-
-            saveCustomer(customerID, {
-
-                customerID: customerID,
-                firstMessage: userMessage,
-                createdAt: new Date().toISOString()
-
-            });
-
-            console.log("✅ New customer created");
-
-        } else {
-
-            saveCustomer(customerID, {
-
-                lastMessage: userMessage,
-                lastSeen: new Date().toISOString()
-
-            });
-
-            console.log("✅ Returning customer updated");
+        // Ignore WhatsApp Status
+        if (message.from === "status@broadcast") {
+            return;
         }
 
-
-
-        // Lead Detection
-        const keywords = [
-
-            "price",
-            "cost",
-            "business",
-            "website",
-            "chatbot",
-            "automation",
-            "assistant",
-            "ai",
-            "service",
-            "company"
-
-        ];
-
-
-        const lowerMessage = userMessage.toLowerCase();
-
-
-        if (keywords.some(word => lowerMessage.includes(word))) {
-
-
-            saveLead({
-
-                customerID: customerID,
-                message: userMessage,
-                status: "Potential Client",
-                date: new Date().toISOString()
-
-            });
-
-
-            console.log("✅ Lead saved");
-
+        // Ignore Group Chats
+        if (message.from.includes("@g.us")) {
+            console.log("Group message ignored");
+            return;
         }
 
+        const phone = message.from;
+        const userMessage = message.body;
 
+        console.log("=================================");
+        console.log("New message received");
+        console.log("From:", phone);
+        console.log("Message:", userMessage);
+        console.log("=================================");
 
-        // Load previous conversation
-        const history = getConversation(customerID);
+        getCustomer(phone, async (customer) => {
 
+            if (customer) {
+                console.log("Returning customer detected");
+            } else {
+                console.log("New customer detected");
+            }
 
+            try {
 
-        // Ask AI
-        const reply = await askAI(
-            userMessage,
-            history,
-            customer
-        );
+                // Previous conversation history
+                const history = [];
 
+                // Ask Ollama AI
+                const aiReply = await askAI(
+                    userMessage,
+                    history,
+                    customer
+                );
 
+                // Send reply
+                await message.reply(aiReply);
 
-        // Save AI response
-        saveMessage(
-            customerID,
-            "assistant",
-            reply
-        );
+                console.log("AI reply sent successfully.");
 
+                // Save latest conversation
+                saveCustomer(
+                    phone,
+                    "WhatsApp Customer",
+                    userMessage
+                );
 
+            } catch (error) {
 
-        // Send WhatsApp reply
-        await message.reply(reply);
+                console.log("AI Reply Error:", error.message);
 
+                await message.reply(
+                    "Sorry, I am having trouble responding at the moment. Please try again shortly."
+                );
 
-        console.log("✅ Reply sent");
+            }
 
+        });
 
     } catch (error) {
 
-
-        console.error(
-            "WhatsApp Error:",
-            error
-        );
-
-
-        await message.reply(
-            "Sorry, I am temporarily unavailable. Please try again shortly."
-        );
+        console.log("Message Error:", error);
 
     }
 
 });
 
+// Start Client
 
 client.initialize();
