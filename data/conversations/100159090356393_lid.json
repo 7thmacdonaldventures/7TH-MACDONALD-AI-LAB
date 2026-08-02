@@ -198,5 +198,35 @@
     "role": "assistant",
     "content": "I am sorry, I am having difficulty processing your request right now.",
     "time": "2026-08-01T23:14:07.285Z"
+  },
+  {
+    "role": "user",
+    "content": "Hello",
+    "time": "2026-08-01T23:55:34.634Z"
+  },
+  {
+    "role": "user",
+    "content": "What services does 7th Macdonald offer",
+    "time": "2026-08-01T23:56:06.328Z"
+  },
+  {
+    "role": "user",
+    "content": "I need an ai chatbot for my business",
+    "time": "2026-08-01T23:56:28.663Z"
+  },
+  {
+    "role": "assistant",
+    "content": "I am sorry, I am having difficulty processing your request right now.",
+    "time": "2026-08-02T00:00:48.564Z"
+  },
+  {
+    "role": "assistant",
+    "content": "I am sorry, I am having difficulty processing your request right now.",
+    "time": "2026-08-02T00:01:27.122Z"
+  },
+  {
+    "role": "assistant",
+    "content": "I am sorry, I am having difficulty processing your request right now.",
+    "time": "2026-08-02T00:01:52.382Z"
   }
 ]

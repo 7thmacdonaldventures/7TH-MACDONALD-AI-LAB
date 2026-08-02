@@ -75,5 +75,82 @@
     "status": "Potential Client",
     "date": "2026-08-01T23:09:36.032Z",
     "createdAt": "2026-08-01T23:09:36.033Z"
+  },
+  {
+    "customerID": "100159090356393@lid",
+    "message": "What services does 7th Macdonald offer",
+    "status": "Potential Client",
+    "date": "2026-08-01T23:56:06.418Z",
+    "createdAt": "2026-08-01T23:56:06.424Z"
+  },
+  {
+    "customerID": "100159090356393@lid",
+    "message": "I need an ai chatbot for my business",
+    "status": "Potential Client",
+    "date": "2026-08-01T23:56:28.795Z",
+    "createdAt": "2026-08-01T23:56:28.799Z"
+  },
+  {
+    "customerID": "103573824237749@lid",
+    "message": "I need a website",
+    "status": "Potential Client",
+    "date": "2026-08-02T00:13:56.089Z",
+    "createdAt": "2026-08-02T00:13:56.098Z"
+  },
+  {
+    "customerID": "103573824237749@lid",
+    "message": "What services does 7th Macdonald offer",
+    "status": "Potential Client",
+    "date": "2026-08-02T00:16:10.340Z",
+    "createdAt": "2026-08-02T00:16:10.343Z"
+  },
+  {
+    "customerID": "103573824237749@lid",
+    "message": "I need a chat bot too for my business",
+    "status": "Potential Client",
+    "date": "2026-08-02T00:16:34.890Z",
+    "createdAt": "2026-08-02T00:16:34.891Z"
+  },
+  {
+    "customerID": "103573824237749@lid",
+    "message": "I am interested. How can we proceed. And if I make payment now when will my service be ready?",
+    "status": "Potential Client",
+    "date": "2026-08-02T00:17:10.940Z",
+    "createdAt": "2026-08-02T00:17:10.943Z"
+  },
+  {
+    "customerID": "103573824237749@lid",
+    "message": "I want to improve , drive revenue growth customer experience . About the website I need it asap",
+    "status": "Potential Client",
+    "date": "2026-08-02T00:20:53.849Z",
+    "createdAt": "2026-08-02T00:20:53.858Z"
+  },
+  {
+    "customerID": "103573824237749@lid",
+    "message": "Let’s get started. How much will this cost me",
+    "status": "Potential Client",
+    "date": "2026-08-02T00:23:42.953Z",
+    "createdAt": "2026-08-02T00:23:42.957Z"
+  },
+  {
+    "customerID": "103573824237749@lid",
+    "message": "How much will this cost me in naira",
+    "status": "Potential Client",
+    "date": "2026-08-02T00:29:26.608Z",
+    "createdAt": "2026-08-02T00:29:26.615Z"
+  },
+  {
+    "customerID": "103573824237749@lid",
+    "message": "I’m ready, how can you help my business. How much does your service cost",
+    "status": "Potential Client",
+    "date": "2026-08-02T00:42:26.331Z",
+    "createdAt": "2026-08-02T00:42:26.343Z"
+  },
+  {
+    "customerID": "103573824237749@lid",
+    "message": "Tell me more about your services and cost",
+    "status": "Potential Client",
+    "date": "2026-08-02T00:42:32.709Z",
+    "createdAt": "2026-08-02T00:42:32.710Z"
   }
 ]

@@ -3,7 +3,19 @@
     "customerID": "100159090356393@lid",
     "firstMessage": "Hello, what can you do for my business?",
     "createdAt": "2026-08-01T18:37:15.677Z",
-    "lastMessage": "I want a WhatsApp chatbot",
-    "lastSeen": "2026-08-01T23:09:35.851Z"
+    "lastMessage": "I need an ai chatbot for my business",
+    "lastSeen": "2026-08-01T23:56:28.741Z"
+  },
+  {
+    "customerID": "120363164643652859@newsletter",
+    "firstMessage": "Do your deeds sincerely for the Sake of Almighty Allah. He will reward you. No matter how small it is. Repent sincerely for your misdeeds and He will forgive you. That’s how Merciful He is.",
+    "createdAt": "2026-08-02T00:05:18.154Z"
+  },
+  {
+    "customerID": "103573824237749@lid",
+    "firstMessage": "Hello",
+    "createdAt": "2026-08-02T00:11:42.790Z",
+    "lastMessage": "Tell me more about your services and cost",
+    "lastSeen": "2026-08-02T00:42:32.621Z"
   }
 ]
