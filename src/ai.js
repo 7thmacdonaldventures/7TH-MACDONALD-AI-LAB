@@ -1,18 +1,22 @@
 require("dotenv").config();
 
 const { Ollama } = require("ollama");
-
 const { systemPrompt } = require("./company");
 
 
+// Ollama connection
+
+const OLLAMA_HOST =
+process.env.OLLAMA_HOST ||
+"http://127.0.0.1:11434";
+
+
 const ollama = new Ollama({
-
-    host:
-    process.env.OLLAMA_HOST ||
-    "http://127.0.0.1:11434"
-
+    host: OLLAMA_HOST
 });
 
+
+// Model
 
 const DEFAULT_MODEL =
 process.env.DEFAULT_MODEL ||
@@ -20,13 +24,15 @@ process.env.DEFAULT_MODEL ||
 
 
 
+
+// Check Ollama
+
 async function checkOllama(){
 
     try{
 
-        const response =
-        await fetch(
-            "http://127.0.0.1:11434/api/tags"
+        const response = await fetch(
+            `${OLLAMA_HOST}/api/tags`
         );
 
         return response.ok;
@@ -34,7 +40,7 @@ async function checkOllama(){
 
     }catch(error){
 
-        console.error(
+        console.log(
             "Ollama unavailable:",
             error.message
         );
@@ -48,18 +54,19 @@ async function checkOllama(){
 
 
 
+
+// Get model
+
 async function getModel(){
 
     try{
 
-        const response =
-        await fetch(
-            "http://127.0.0.1:11434/api/tags"
+        const response = await fetch(
+            `${OLLAMA_HOST}/api/tags`
         );
 
 
-        const data =
-        await response.json();
+        const data = await response.json();
 
 
         const models =
@@ -75,7 +82,8 @@ async function getModel(){
         }
 
 
-        return models[0];
+        return models[0] || DEFAULT_MODEL;
+
 
 
     }catch(error){
@@ -90,7 +98,15 @@ async function getModel(){
 
 
 
-async function askAI(message, history = [], customer = null){
+
+
+// Main AI response
+
+async function askAI(
+    message,
+    history = [],
+    customer = null
+){
 
 
     const available =
@@ -116,14 +132,16 @@ async function askAI(message, history = [], customer = null){
         let customerContext = "";
 
 
+
         if(customer){
 
             customerContext = `
 
 Customer Information:
-${JSON.stringify(customer)}
 
-Use this information only to provide better customer service.
+Name: ${customer.name || ""}
+Business: ${customer.business || ""}
+Service: ${customer.service || ""}
 
 `;
 
@@ -149,16 +167,14 @@ Use this information only to provide better customer service.
 
 
 
-        // Previous conversation
-
-        history.forEach(item => {
+        history.forEach(item=>{
 
 
             messages.push({
 
                 role:item.role,
 
-                content:item.content
+                content:item.message
 
             });
 
@@ -167,7 +183,6 @@ Use this information only to provide better customer service.
 
 
 
-        // Current message
 
         messages.push({
 
@@ -181,8 +196,7 @@ Use this information only to provide better customer service.
 
 
 
-        const result =
-        await ollama.chat({
+        const result = await ollama.chat({
 
             model:model,
 
@@ -201,13 +215,13 @@ Use this information only to provide better customer service.
     }catch(error){
 
 
-        console.error(
+        console.log(
             "AI Error:",
             error.message
         );
 
 
-        return "I am sorry, I am having difficulty processing your request right now.";
+        return "Sorry, I am having trouble answering right now.";
 
     }
 
@@ -217,8 +231,149 @@ Use this information only to provide better customer service.
 
 
 
+
+
+
+
+
+// Lead extractor
+
+async function extractLead(message){
+
+
+    try{
+
+
+        const result = await ollama.chat({
+
+
+            model:DEFAULT_MODEL,
+
+
+            messages:[
+
+
+                {
+
+                    role:"system",
+
+                    content:`
+
+Extract customer lead information.
+
+Return ONLY valid JSON.
+
+Do not write explanations.
+Do not use bullet points.
+Do not use markdown.
+
+Use exactly:
+
+{
+"name":"",
+"business":"",
+"service":"",
+"email":"",
+"notes":"",
+"lead_status":""
+}
+
+If information is missing, leave it empty.
+
+`
+
+                },
+
+
+                {
+
+                    role:"user",
+
+                    content:message
+
+                }
+
+
+            ],
+
+
+            stream:false
+
+
+        });
+
+
+
+
+
+        let text =
+        result.message.content;
+
+
+
+        // Remove markdown
+
+        text = text
+        .replace(/```json/g, "")
+        .replace(/```/g, "")
+        .trim();
+
+
+
+
+        // Extract JSON only
+
+        const start =
+        text.indexOf("{");
+
+
+        const end =
+        text.lastIndexOf("}");
+
+
+
+        if(start !== -1 && end !== -1){
+
+            text =
+            text.substring(
+                start,
+                end + 1
+            );
+
+        }
+
+
+
+        return JSON.parse(text);
+
+
+
+    }catch(error){
+
+
+        console.log(
+            "Lead extraction error:",
+            error.message
+        );
+
+
+        return null;
+
+
+    }
+
+
+}
+
+
+
+
+
+
 module.exports = {
 
-    askAI
+    askAI,
+
+    extractLead
 
 };
